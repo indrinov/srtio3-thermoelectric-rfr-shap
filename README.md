@@ -125,11 +125,11 @@ Dengan konfigurasi **`n_estimators = 200`**, `max_depth = 15`, dan `random_state
 
 Berdasarkan **SHAP Summary Plot** dan **SHAP Bar Plot** (`mean(|SHAP value|)`), peringkat sensitivitas parameter fisis terhadap prediksi $ZT$ dari yang paling dominan adalah sebagai berikut:
 
-1. ⚡ **`Electrical_Conductivity` ($\sigma$)** (`+0.06`): Merupakan fitur dengan sensitivitas global tertinggi. Sebaran titik merah (nilai $\sigma$ tinggi) di sisi negatif dan titik biru di sisi positif menunjukkan adanya efek *trade-off* non-linier: peningkatan konduktivitas listrik yang terlalu besar pada tingkat doping tinggi justru menekan koefisien Seebeck ($S$) dan meningkatkan konduktivitas termal elektronik ($\kappa_e$).
-2. 🔥 **`Electronic_Thermal_Cond` ($\kappa_e$)** (`+0.05`): Berpengaruh terbesar kedua karena berkontribusi langsung memperbesar total konduktivitas termal pada penyebut persamaan $ZT$.
-3. 🌡️ **`Temperature_K` ($T$)** (`+0.02`): Titik merah (suhu tinggi mendekati $1000\text{ K}$) dominan berada pada sisi SHAP positif, memperlihatkan bahwa kenaikan temperatur meningkatkan performa termoelektrik bulk $\text{SrTiO}_3$.
-4. 🔋 **`Seebeck_Coefficient` ($S$)** (`+0.02`): Memberikan kontribusi positif moderat terhadap peningkatan $ZT$ pada rentang konsentrasi pembawa yang sesuai.
-5. ⚛️ **`Carrier_Concentration` ($n$) & `Chemical_Potential_eV` ($\mu$)** (`~0.00`): Kontribusi rata-rata globalnya kecil dibanding besaran transpor langsung, namun pada *SHAP Dependence Plot* terlihat lonjakan sensitivitas yang tajam di sekitar tepi pita elektronik ($\mu \approx 10\text{ eV}$ dan $\mu \approx 12\text{ eV}$).
+1. **`Electrical_Conductivity` ($\sigma$)** (`+0.06`): Merupakan fitur dengan sensitivitas global tertinggi. Sebaran titik merah (nilai $\sigma$ tinggi) di sisi negatif dan titik biru di sisi positif menunjukkan adanya efek *trade-off* non-linier: peningkatan konduktivitas listrik yang terlalu besar pada tingkat doping tinggi justru menekan koefisien Seebeck ($S$) dan meningkatkan konduktivitas termal elektronik ($\kappa_e$).
+2. **`Electronic_Thermal_Cond` ($\kappa_e$)** (`+0.05`): Berpengaruh terbesar kedua karena berkontribusi langsung memperbesar total konduktivitas termal pada penyebut persamaan $ZT$.
+3. **`Temperature_K` ($T$)** (`+0.02`): Titik merah (suhu tinggi mendekati $1000\text{ K}$) dominan berada pada sisi SHAP positif, memperlihatkan bahwa kenaikan temperatur meningkatkan performa termoelektrik bulk $\text{SrTiO}_3$.
+4. **`Seebeck_Coefficient` ($S$)** (`+0.02`): Memberikan kontribusi positif moderat terhadap peningkatan $ZT$ pada rentang konsentrasi pembawa yang sesuai.
+5. **`Carrier_Concentration` ($n$) & `Chemical_Potential_eV` ($\mu$)** (`~0.00`): Kontribusi rata-rata globalnya kecil dibanding besaran transpor langsung, namun pada *SHAP Dependence Plot* terlihat lonjakan sensitivitas yang tajam di sekitar tepi pita elektronik ($\mu \approx 10\text{ eV}$ dan $\mu \approx 12\text{ eV}$).
 
 | SHAP Summary Plot | SHAP Feature Importance (Bar Plot) |
 | :---: | :---: |
