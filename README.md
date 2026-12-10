@@ -15,10 +15,10 @@ Repositori ini mendokumentasikan alur komputasi, skrip pengolahan data, pemodela
 $\text{SrTiO}_3$ merupakan salah satu kandidat material termoelektrik berbasis oksida yang menarik untuk operasi temperatur tinggi karena kestabilan struktur dan termalnya. Namun, nilai $ZT = \frac{S^2 \sigma T}{\kappa_e + \kappa_l}$ ditentukan oleh besaran-besaran transpor yang saling tarik-menarik (*trade-off*): kenaikan konduktivitas listrik ($\sigma$) umumnya disertai penurunan koefisien Seebeck ($S$) serta kenaikan konduktivitas termal elektronik ($\kappa_e$). Oleh karena itu, diperlukan pendekatan pemodelan yang tidak hanya akurat memprediksi $ZT$, tetapi juga mampu menjelaskan sensitivitas tiap parameter secara kuantitatif.
 
 Tujuan utama yang ingin dicapai dalam proyek ini meliputi:
-1. 🔬 **Menghitung struktur elektronik dan sifat transpor termoelektrik bulk $\text{SrTiO}_3$** melalui simulasi *ab initio* DFT (*Quantum ESPRESSO*) yang dilanjutkan dengan penyelesaian persamaan transpor Boltzmann (*BoltzTraP*) pada rentang temperatur $300\text{ K} - 1000\text{ K}$.
-2. 🌲 **Membangun model regresi non-linier yang akurat dan tervalidasi** menggunakan *Random Forest Regression* (dengan konfigurasi optimal `n_estimators = 200`) untuk memprediksi $ZT$ dari parameter transpor dan kondisi termodinamika.
-3. 🔍 **Mengukur sensitivitas dan arah pengaruh parameter fisis** terhadap nilai $ZT$ secara global maupun lokal menggunakan metode SHAP (`TreeExplainer`), sehingga hubungan *trade-off* antar-besaran transpor dapat diinterpretasikan secara fisis.
-4. ⚡ **Mengevaluasi aspek komputasi, akurasi numerik, dan konsistensi fisis**, mencakup pengukuran *wall-clock time*, *CPU time*, penggunaan memori (`Peak RAM`), identifikasi *bottleneck* program, uji konvergensi parameter numerik (DFT dan jumlah pohon *Random Forest*), serta batas keberlakuan asumsi model.
+1. **Menghitung struktur elektronik dan sifat transpor termoelektrik bulk $\text{SrTiO}_3$** melalui simulasi *ab initio* DFT (*Quantum ESPRESSO*) yang dilanjutkan dengan penyelesaian persamaan transpor Boltzmann (*BoltzTraP*) pada rentang temperatur $300\text{ K} - 1000\text{ K}$.
+2. **Membangun model regresi non-linier yang akurat dan tervalidasi** menggunakan *Random Forest Regression* (dengan konfigurasi optimal `n_estimators = 200`) untuk memprediksi $ZT$ dari parameter transpor dan kondisi termodinamika.
+3. **Mengukur sensitivitas dan arah pengaruh parameter fisis** terhadap nilai $ZT$ secara global maupun lokal menggunakan metode SHAP (`TreeExplainer`), sehingga hubungan *trade-off* antar-besaran transpor dapat diinterpretasikan secara fisis.
+4. **Mengevaluasi aspek komputasi, akurasi numerik, dan konsistensi fisis**, mencakup pengukuran *wall-clock time*, *CPU time*, penggunaan memori (`Peak RAM`), identifikasi *bottleneck* program, uji konvergensi parameter numerik (DFT dan jumlah pohon *Random Forest*), serta batas keberlakuan asumsi model.
 
 ---
 
