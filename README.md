@@ -39,7 +39,7 @@ Pengerjaan proyek ini tersusun secara berurutan dalam empat tahap utama:
 * Menghitung besaran transpor absolut menggunakan aproksimasi waktu relaksasi konstan ($\tau = 1.0 \times 10^{-14}\text{ s}$) dan asumsi konduktivitas termal kisi konstan ($\kappa_l = 6.0\text{ W/m}\cdot\text{K}$):
   $$\sigma = \left(\frac{\sigma}{\tau}\right)\tau, \qquad \kappa_e = \left(\frac{\kappa_e}{\tau}\right)\tau, \qquad PF = S^2\sigma, \qquad ZT = \frac{S^2\sigma T}{\kappa_e + \kappa_l}$$
 
-### 4️⃣ Pemodelan Random Forest, Interpretasi SHAP, & *Benchmarking* (`SrTiO3_RFR_SHAP.py` & `analisis_lengkap_srtio3.py`)
+### 4️⃣ Pemodelan Random Forest, Interpretasi SHAP, & *Benchmarking* (`SrTiO3_RFR_SHAP.py` & `benchmark.py`)
 * Membagi `dataset_termoelektrik_1.csv` dengan rasio **80% data latih** ($9.688$ sampel) dan **20% data uji** ($2.422$ sampel) menggunakan `random_state = 42`.
 * Melatih model `RandomForestRegressor(n_estimators=200, max_depth=15, random_state=42, n_jobs=-1)` dan mengevaluasinya melalui metrik $R^2$, RMSE, dan MAE.
 * Menghitung nilai kontribusi fitur menggunakan `shap.TreeExplainer` serta mengukur *wall-clock time*, *CPU time*, penggunaan RAM, *bottleneck* tiap tahap, dan kurva konvergensi `n_estimators`.
@@ -51,13 +51,12 @@ Pengerjaan proyek ini tersusun secara berurutan dalam empat tahap utama:
 ```text
 ├── dft_boltztrap/                      # Berkas input/output DFT & keluaran mentah BoltzTraP (*.trace)
 ├── results/                            # Seluruh grafik hasil konvergensi, struktur elektronik, SHAP, & benchmark
-│   ├── ecutwfc_convergence.png
-│   ├── kpoints_convergence.png
-│   ├── pdos_srtio3.png
-│   ├── bands_srtio3.png
+│   ├── ecutwfc_convergence.jpeg
+│   ├── kpoints_convergence.jpeg
+│   ├── pdos_srtio3.jpeg
+│   ├── bands_srtio3.jpeg
 │   ├── shap_summary_plot.png
 │   ├── shap_bar_plot.png
-│   ├── shap_dependence_plot.png
 │   ├── kurva_biaya_komputasi.png
 │   └── konvergensi_n_estimators.png
 ├── dataset_termoelektrik_1.csv           # Dataset bersih hasil post-processing BoltzTraP (12.110 sampel)
@@ -109,11 +108,11 @@ Dari pengujian parameter dasar DFT, energi total sistem ($E_{\text{tot}}$) mulai
 
 | Uji Konvergensi `ecutwfc` | Uji Konvergensi *k-points* |
 | :---: | :---: |
-| ![Konvergensi ecutwfc](results/ecutwfc_convergence.png) | ![Konvergensi k-points](results/kpoints_convergence.png) |
+| ![Konvergensi ecutwfc](results/ecutwfc_convergence.jpeg) | ![Konvergensi k-points](results/kpoints_convergence.jpeg) |
 
 | Projected Density of States (PDOS) | Struktur Pita Elektronik (*Band Structure*) |
 | :---: | :---: |
-| ![PDOS SrTiO3](results/pdos_srtio3.png) | ![Band Structure SrTiO3](results/bands_srtio3.png) |
+| ![PDOS SrTiO3](results/pdos_srtio3.jpeg) | ![Band Structure SrTiO3](results/bands_srtio3.jpeg) |
 
 ---
 
@@ -138,10 +137,6 @@ Berdasarkan **SHAP Summary Plot** dan **SHAP Bar Plot** (`mean(|SHAP value|)`), 
 | SHAP Summary Plot | SHAP Feature Importance (Bar Plot) |
 | :---: | :---: |
 | ![SHAP Summary Plot](results/shap_summary_plot.png) | ![SHAP Bar Plot](results/shap_bar_plot.png) |
-
-| Pengaruh Potensial Kimia & Temperatur (SHAP Dependence Plot) |
-| :---: |
-| ![SHAP Dependence Plot](results/shap_dependence_plot.png) |
 
 ---
 
