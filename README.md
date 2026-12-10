@@ -35,12 +35,12 @@ Pengerjaan proyek ini tersusun secara berurutan dalam empat tahap utama:
 * Menghasilkan keluaran mentah (`*.trace`) yang memuat potensial kimia ($\mu$), temperatur ($T$), konsentrasi pembawa muatan ($n$), koefisien Seebeck ($S$), konduktivitas listrik per waktu relaksasi ($\sigma/\tau$), dan konduktivitas termal elektronik per waktu relaksasi ($\kappa_e/\tau$).
 
 ### 3️⃣ *Post-Processing* & Pembentukan Dataset (`SrTiO3_PP_BTE.py`)
-* Membaca berkas keluaran BoltzTraP, membersihkan nilai `NaN` maupun tak hingga (`inf`), dan menyusun dataset bersih berjumlah **$12.110$ sampel** (`dataset_termoelektrik.csv`).
+* Membaca berkas keluaran BoltzTraP, membersihkan nilai `NaN` maupun tak hingga (`inf`), dan menyusun dataset bersih berjumlah **$12.110$ sampel** (`dataset_termoelektrik_1.csv`).
 * Menghitung besaran transpor absolut menggunakan aproksimasi waktu relaksasi konstan ($\tau = 1.0 \times 10^{-14}\text{ s}$) dan asumsi konduktivitas termal kisi konstan ($\kappa_l = 6.0\text{ W/m}\cdot\text{K}$):
   $$\sigma = \left(\frac{\sigma}{\tau}\right)\tau, \qquad \kappa_e = \left(\frac{\kappa_e}{\tau}\right)\tau, \qquad PF = S^2\sigma, \qquad ZT = \frac{S^2\sigma T}{\kappa_e + \kappa_l}$$
 
 ### 4️⃣ Pemodelan Random Forest, Interpretasi SHAP, & *Benchmarking* (`SrTiO3_RFR_SHAP.py` & `analisis_lengkap_srtio3.py`)
-* Membagi `dataset_termoelektrik.csv` dengan rasio **80% data latih** ($9.688$ sampel) dan **20% data uji** ($2.422$ sampel) menggunakan `random_state = 42`.
+* Membagi `dataset_termoelektrik_1.csv` dengan rasio **80% data latih** ($9.688$ sampel) dan **20% data uji** ($2.422$ sampel) menggunakan `random_state = 42`.
 * Melatih model `RandomForestRegressor(n_estimators=200, max_depth=15, random_state=42, n_jobs=-1)` dan mengevaluasinya melalui metrik $R^2$, RMSE, dan MAE.
 * Menghitung nilai kontribusi fitur menggunakan `shap.TreeExplainer` serta mengukur *wall-clock time*, *CPU time*, penggunaan RAM, *bottleneck* tiap tahap, dan kurva konvergensi `n_estimators`.
 
@@ -60,10 +60,10 @@ Pengerjaan proyek ini tersusun secara berurutan dalam empat tahap utama:
 │   ├── shap_dependence_plot.png
 │   ├── kurva_biaya_komputasi.png
 │   └── konvergensi_n_estimators.png
-├── dataset_termoelektrik.csv           # Dataset bersih hasil post-processing BoltzTraP (12.110 sampel)
+├── dataset_termoelektrik_1.csv           # Dataset bersih hasil post-processing BoltzTraP (12.110 sampel)
 ├── SrTiO3_PP_BTE.py                    # Skrip parsing & perhitungan besaran termoelektrik dari BoltzTraP
 ├── SrTiO3_RFR_SHAP.py                  # Skrip pelatihan Random Forest (n_estimators=200) & visualisasi SHAP
-├── analisis_lengkap_srtio3.py          # Skrip pengukuran biaya komputasi, bottleneck, & konvergensi pohon
+├── benchmark.py                   # Skrip pengukuran biaya komputasi, bottleneck, & konvergensi pohon
 └── README.md
 ```
 
@@ -80,7 +80,7 @@ pip install numpy pandas matplotlib scikit-learn shap
 Setelah pustaka terpasang dan berkas proyek berada di direktori kerja yang sama, alur eksekusi skrip dijalankan secara bertahap sebagai berikut:
 
 1. **Tahap 1 — *Post-Processing* Data BoltzTraP (`SrTiO3_PP_BTE.py`)**
-   Mengonversi berkas keluaran mentah BoltzTraP (`*.trace`) menjadi dataset tabular siap latih (`dataset_termoelektrik.csv`) lengkap dengan perhitungan besaran transpor absolut dan $ZT$:
+   Mengonversi berkas keluaran mentah BoltzTraP (`*.trace`) menjadi dataset tabular siap latih (`dataset_termoelektrik_1.csv`) lengkap dengan perhitungan besaran transpor absolut dan $ZT$:
    ```bash
    python SrTiO3_PP_BTE.py
    ```
@@ -91,13 +91,13 @@ Setelah pustaka terpasang dan berkas proyek berada di direktori kerja yang sama,
    python SrTiO3_RFR_SHAP.py
    ```
 
-3. **Tahap 3 — Evaluasi Biaya Komputasi & Konvergensi (`analisis_lengkap_srtio3.py`)**
+3. **Tahap 3 — Evaluasi Biaya Komputasi & Konvergensi (`benchmark.py`)**
    Menjalankan *benchmark* waktu eksekusi (*wall-clock* & *CPU time*), pemantauan penggunaan memori (`Peak RAM`), identifikasi *bottleneck*, serta uji konvergensi jumlah pohon:
    ```bash
-   python analisis_lengkap_srtio3.py
+   python benchmark.py
    ```
 
-> **Catatan:** Apabila `dataset_termoelektrik.csv` sudah tersedia di direktori utama, Tahap 2 dan Tahap 3 dapat langsung dijalankan tanpa perlu mengulang proses simulasi DFT maupun BoltzTraP dari awal.
+> **Catatan:** Apabila `dataset_termoelektrik_1.csv` sudah tersedia di direktori utama, Tahap 2 dan Tahap 3 dapat langsung dijalankan tanpa perlu mengulang proses simulasi DFT maupun BoltzTraP dari awal.
 
 ---
 
