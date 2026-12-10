@@ -95,9 +95,6 @@ Setelah pustaka terpasang dan berkas proyek berada di direktori kerja yang sama,
    ```bash
    python benchmark.py
    ```
-
-> **Catatan:** Apabila `dataset_termoelektrik_1.csv` sudah tersedia di direktori utama, Tahap 2 dan Tahap 3 dapat langsung dijalankan tanpa perlu mengulang proses simulasi DFT maupun BoltzTraP dari awal.
-
 ---
 
 ## 📊 Hasil Simulasi, Pemodelan, & Visualisasi
