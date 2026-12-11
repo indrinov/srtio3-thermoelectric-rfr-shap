@@ -8,9 +8,8 @@
 
 Repositori ini mendokumentasikan alur komputasi (*end-to-end pipeline*), skrip *post-processing*, pemodelan *machine learning*, dan hasil visualisasi dari proyek Fisika Komputasi mengenai analisis sifat termoelektrik material perovskit kubik bulk **Stronsium Titanat ($\text{SrTiO}_3$)**. Di proyek ini, kami memadukan simulasi prinsip pertama (**Density Functional Theory / DFT**) dan persamaan transpor semi-klasik (**Boltzmann Transport Equation / BoltzTraP**) dengan **Random Forest Regression (RFR)** serta **SHAP (*SHapley Additive exPlanations*)** untuk memetakan seberapa besar dan ke arah mana tiap parameter fisis memengaruhi nilai *Figure of Merit* ($ZT$).
 
----
 
-## 📋 Daftar Isi
+## Daftar Isi
 - [Latar Belakang & Tujuan Proyek](#-latar-belakang--tujuan-proyek)
 - [Metodologi & Alur Komputasi](#-metodologi--alur-komputasi)
 - [Struktur Direktori Repositori](#-struktur-direktori-repositori)
@@ -23,9 +22,8 @@ Repositori ini mendokumentasikan alur komputasi (*end-to-end pipeline*), skrip *
 - [Batas Keberlakuan & Asumsi Model](#%EF%B8%8F-batas-keberlakuan--asumsi-model)
 - [Tim Peneliti & Sitasi](#-tim-peneliti--sitasi)
 
----
 
-## 🎯 Latar Belakang & Tujuan Proyek
+## Latar Belakang & Tujuan Proyek
 
 $\text{SrTiO}_3$ merupakan salah satu kandidat material termoelektrik berbasis oksida yang ramah lingkungan, tidak beracun, dan stabil pada operasi temperatur tinggi, dengan koefisien Seebeck yang besar pada doping tipe-$n$ akibat karakter pita konduksi orbital $\text{Ti-}3d$ ($t_{2g}$). Namun, nilai $ZT = \frac{S^2 \sigma T}{\kappa_e + \kappa_l}$ ditentukan oleh besaran-besaran transpor yang saling tarik-menarik (*trade-off*): kenaikan konduktivitas listrik ($\sigma$) umumnya disertai penurunan koefisien Seebeck ($S$) serta kenaikan konduktivitas termal elektronik ($\kappa_e$). Oleh karena itu, diperlukan pendekatan pemodelan yang tidak hanya akurat memprediksi $ZT$, tetapi juga mampu menjelaskan sensitivitas tiap parameter secara kuantitatif.
 
@@ -35,9 +33,8 @@ Tujuan utama yang dicapai dalam proyek ini meliputi:
 3. **Mengukur sensitivitas dan arah pengaruh parameter fisis** terhadap nilai $ZT$ secara global maupun lokal menggunakan metode SHAP (`TreeExplainer`), sehingga hubungan *trade-off* antar-besaran transpor dapat diinterpretasikan secara fisis.
 4. **Mengevaluasi skalabilitas komputasi, konvergensi numerik, dan batas keberlakuan model**, mencakup pengukuran *wall-clock time*, *CPU time*, penggunaan memori (`Peak RAM`) terhadap ukuran data ($N$) maupun jumlah pohon (`n_estimators`), identifikasi *bottleneck* program, serta analisis tren linear kompleksitas model.
 
----
 
-## ⚙️ Metodologi & Alur Komputasi
+## Metodologi & Alur Komputasi
 
 Pengerjaan proyek ini tersusun secara berurutan dalam empat tahap utama:
 
@@ -57,11 +54,10 @@ Pengerjaan proyek ini tersusun secara berurutan dalam empat tahap utama:
 ### 4️⃣ Pemodelan Random Forest, Interpretasi SHAP, & *Benchmarking*
 * Membagi `dataset_termoelektrik.csv` dengan rasio **80% data latih** ($9.688$ sampel) dan **20% data uji** ($2.422$ sampel) menggunakan `random_state = 42`.
 * Melatih model `RandomForestRegressor(n_estimators=200, max_depth=15, random_state=42, n_jobs=-1)` (`SrTiO3_RFR_SHAP.py`) dan mengevaluasinya melalui metrik $R^2$, RMSE, dan MAE.
-* Menghitung nilai kontribusi fitur menggunakan `shap.TreeExplainer` serta mengukur *wall-clock time*, *CPU time*, penggunaan `Peak RAM`, *bottleneck* tiap tahap, konvergensi galat, dan skala biaya komputasi terhadap jumlah pohon (`benchmark.py` & 'benchmark_n_pohon.py).
+* Menghitung nilai kontribusi fitur menggunakan `shap.TreeExplainer` serta mengukur *wall-clock time*, *CPU time*, penggunaan `Peak RAM`, *bottleneck* tiap tahap, konvergensi galat, dan skala biaya komputasi terhadap jumlah pohon (`benchmark.py` & 'benchmark_n_estimators.py).
 
----
 
-## 📁 Struktur Direktori Repositori
+## Struktur Direktori Repositori
 
 ```text
 ├── dft_boltztrap/                      # Berkas input/output DFT & keluaran mentah BoltzTraP (*.trace)
@@ -83,9 +79,8 @@ Pengerjaan proyek ini tersusun secara berurutan dalam empat tahap utama:
 └── README.md
 ```
 
----
 
-## 🚀 Persiapan Lingkungan & Alur Eksekusi
+## Persiapan Lingkungan & Alur Eksekusi
 
 Seluruh tahap pengolahan data transpor dan pemodelan *machine learning* dijalankan menggunakan **Python 3.9+** dengan pustaka `numpy`, `pandas`, `matplotlib`, `scikit-learn`, dan `shap`.
 
@@ -114,11 +109,7 @@ Setelah pustaka terpasang dan berkas proyek berada di direktori kerja yang sama,
    python benchmark_n_estimators.py
    ```
 
-> **Catatan:** Apabila `dataset_termoelektrik_1.csv` sudah tersedia di direktori utama, Tahap 2 dan Tahap 3 dapat langsung dijalankan tanpa perlu mengulang proses simulasi DFT maupun BoltzTraP dari awal.
-
----
-
-## 📊 Hasil Simulasi, Pemodelan, & Visualisasi
+## Hasil Simulasi, Pemodelan, & Visualisasi
 
 ### 1. Uji Konvergensi DFT & Struktur Elektronik Bulk $\text{SrTiO}_3$
 
@@ -132,7 +123,6 @@ Dari pengujian parameter dasar DFT (kriteria $\Delta E < 1\text{ mRy/sel}$), ene
 | :---: | :---: |
 | ![PDOS SrTiO3](results/pdos_srtio3.jpeg) | ![Band Structure SrTiO3](results/bands_srtio3.jpeg) |
 
----
 
 ### 2. Akurasi Model Random Forest & Analisis Sensitivitas SHAP
 
@@ -156,7 +146,6 @@ Berdasarkan **SHAP Summary Plot** dan **SHAP Feature Importance (Mean Absolute)*
 | :---: | :---: |
 | ![SHAP Summary Plot](results/shap_summary_plot.png) | ![SHAP Bar Plot](results/shap_bar_plot.png) |
 
----
 
 ### 3. Analisis Biaya Komputasi vs Ukuran Data ($N$) & Identifikasi *Bottleneck*
 
@@ -178,7 +167,6 @@ Untuk mengevaluasi efisiensi program terhadap pertambahan jumlah sampel, kami me
 | **Prediksi Random Forest** | `0.1340` | Sangat ringan untuk evaluasi seluruh data uji |
 | **Kalkulasi SHAP (`TreeExplainer`)** | `411.6315` | ***Bottleneck* utama** karena mengevaluasi kontribusi eksak seluruh kombinasi fitur di setiap simpul pohon untuk ribuan sampel uji |
 
----
 
 ### 4. Biaya Komputasi & Konvergensi Galat terhadap Jumlah Pohon (`n_estimators`)
 
@@ -206,7 +194,6 @@ Kami juga mengevaluasi pengaruh variasi jumlah pohon keputusan (`n_estimators` d
 | :---: |
 | ![Biaya Komputasi vs Jumlah Pohon](results/biaya_komputasi_n_estimators.png) |
 
----
 
 ## Batas Keberlakuan & Asumsi Model
 
@@ -214,9 +201,8 @@ Kami juga mengevaluasi pengaruh variasi jumlah pohon keputusan (`n_estimators` d
 * **Konduktivitas Termal Kisi Konstan:** Nilai $\kappa_l = 6.0\text{ W/m}\cdot\text{K}$ diasumsikan tetap di seluruh rentang suhu $300\text{–}1000\text{ K}$.
 * **Domain Validitas Model *Machine Learning*:** Prediksi *Random Forest* akurat di dalam rentang interpolasi data latih ($300\text{ K} \le T \le 1000\text{ K}$) dan tidak ditujukan untuk ekstrapolasi jauh di luar batas temperatur tersebut.
 
----
 
-## Tim Peneliti & Sitasi
+## Tim 
 
 **Kelompok 6 — Mata Kuliah Fisika Komputasi (2026)**  
 Program Studi Fisika, Fakultas Pendidikan Matematika dan Ilmu Pengetahuan Alam  
