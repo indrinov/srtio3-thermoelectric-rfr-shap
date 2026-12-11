@@ -208,7 +208,7 @@ Kami juga mengevaluasi pengaruh variasi jumlah pohon keputusan (`n_estimators` d
 Program Studi Fisika, Fakultas Pendidikan Matematika dan Ilmu Pengetahuan Alam  
 **Universitas Pendidikan Indonesia (UPI)**
 
-* **Indri Novita** (`2406387`)
-* **Nabila Maharani** (`2400729`)
-* **Nabilah Sulaimah Zahroh** (`2406310`)
-* **Rd. Sri Haifa Nurul Azmi** (`2407505`)
+* **Indri Novita** 
+* **Nabila Maharani** 
+* **Nabilah Sulaimah Zahroh** 
+* **Rd. Sri Haifa Nurul Azmi** 
