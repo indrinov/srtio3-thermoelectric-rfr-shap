@@ -20,7 +20,7 @@ Repositori ini mendokumentasikan alur komputasi (*end-to-end pipeline*), skrip *
   - [3. Analisis Biaya Komputasi vs Ukuran Data & Bottleneck](#3-%EF%B8%8F-analisis-biaya-komputasi-vs-ukuran-data-n--identifikasi-bottleneck)
   - [4. Biaya Komputasi & Konvergensi Galat vs Jumlah Pohon](#4--biaya-komputasi--konvergensi-galat-terhadap-jumlah-pohon-n_estimators)
 - [Batas Keberlakuan & Asumsi Model](#%EF%B8%8F-batas-keberlakuan--asumsi-model)
-- [Tim Peneliti & Sitasi](#-tim-peneliti--sitasi)
+- [Tim](#-tim)
 
 
 ## Latar Belakang & Tujuan Proyek
